@@ -10,6 +10,7 @@ import type {
   CartItemPlanProps,
 } from "../types/index.js";
 import { useStripeConvex } from "./context.js";
+import { formatUsdCents } from "./format.js";
 
 // Internal context for AddToCart compound component
 interface AddToCartContextValue {
@@ -148,10 +149,7 @@ export function CartItemPrice({ price, className }: CartItemPriceProps) {
   }, [price, setPrice]);
 
   // Format price for display
-  const formattedPrice = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(price / 100);
+  const formattedPrice = formatUsdCents(price);
 
   return <span className={className}>{formattedPrice}</span>;
 }

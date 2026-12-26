@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { CartProps } from "../types/index.js";
 import { useCart, useCoupon } from "./context.js";
+import { formatUsdCents } from "./format.js";
 
 /**
  * Cart component - displays cart items with quantity controls
@@ -14,11 +15,7 @@ export function Cart({ className, emptyMessage }: CartProps) {
   const [couponError, setCouponError] = useState<string | null>(null);
   const [applyingCoupon, setApplyingCoupon] = useState(false);
 
-  const formatPrice = (cents: number) =>
-    new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-    }).format(cents / 100);
+  const formatPrice = formatUsdCents;
 
   const handleApplyCoupon = async () => {
     if (!couponCode.trim()) return;

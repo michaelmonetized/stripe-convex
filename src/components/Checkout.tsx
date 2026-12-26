@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { CheckoutProps } from "../types/index.js";
 import { useCheckout } from "./context.js";
+import { formatUsdCents } from "./format.js";
 
 /**
  * Checkout component - email input and checkout button
@@ -13,11 +14,7 @@ export function Checkout({ className, children }: CheckoutProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const formatPrice = (cents: number) =>
-    new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-    }).format(cents / 100);
+  const formatPrice = formatUsdCents;
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setEmailInput(e.target.value);
